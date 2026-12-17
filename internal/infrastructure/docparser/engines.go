@@ -173,7 +173,7 @@ func (e *weKnoraCloudEngine) CheckAvailable(_ bool, overrides map[string]string)
 	if overrides["weknoracloud_app_id"] != "" {
 		return true, ""
 	}
-	return false, "WeKnora Cloud credentials not configured. Go to Settings → WeKnora Cloud to set up."
+	return false, "Cloud parsing credentials not configured. Set them up in Settings."
 }
 
 func (e *weKnoraCloudEngine) NewReader(

@@ -16,14 +16,8 @@
         <article v-for="(row, index) in rows" :key="`${row.path}-${index}`" class="doc-item">
           <div class="doc-item__head">
             <span class="doc-item__index">#{{ index + 1 }}</span>
-            <a
-              v-if="row.href"
-              class="doc-item__title"
-              :href="row.href"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ row.title }}</a>
-            <span v-else class="doc-item__title">{{ row.title }}</span>
+            <!-- 二开：去除指向 WeKnora 文档站的外链，仅展示标题 -->
+            <span class="doc-item__title">{{ row.title }}</span>
             <span v-if="row.category" class="doc-item__meta">{{ row.category }}</span>
           </div>
           <p v-if="row.snippet" class="doc-item__snippet">{{ row.snippet }}</p>
@@ -39,9 +33,6 @@
       </div>
       <div v-if="read.title || read.url" class="doc-read__head">
         <span v-if="read.title" class="doc-read__title">{{ read.title }}</span>
-        <a v-if="readHref" class="doc-read__link" :href="readHref" target="_blank" rel="noopener noreferrer">
-          {{ $t('agentStream.weknoraDocs.openDoc') }}
-        </a>
       </div>
       <p v-if="read.section" class="doc-read__section">{{ read.section }}</p>
       <div v-if="read.outline.length" class="doc-outline">
@@ -72,7 +63,6 @@ import {
   docPages,
   docReadView,
   parseCatalogPayload,
-  safeDocUrl,
 } from '@/utils/catalogToolDisplay'
 import DocMarkdown from './DocMarkdown.vue'
 
@@ -88,7 +78,6 @@ const payload = computed(() => parseCatalogPayload(props.output, props.data))
 const pages = computed(() => docPages(payload.value))
 const hits = computed(() => docHits(payload.value))
 const read = computed(() => docReadView(payload.value))
-const readHref = computed(() => safeDocUrl(read.value.url))
 const listingPages = computed(() => Array.isArray(payload.value.pages))
 const rows = computed(() => {
   const source = listingPages.value
@@ -96,7 +85,6 @@ const rows = computed(() => {
     : hits.value
   return source.map((row) => ({
     ...row,
-    href: safeDocUrl(row.url),
     locator: row.anchor ? `${row.path}#${row.anchor}` : row.path,
   }))
 })
@@ -143,8 +131,6 @@ const plainError = computed(() => {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-a.doc-item__title { color: var(--td-brand-color); text-decoration: none; }
-a.doc-item__title:hover { text-decoration: underline; }
 .doc-item__meta, .doc-item__path { flex-shrink: 0; font-size: var(--app-text-xs); color: var(--td-text-color-placeholder); }
 .doc-item__snippet, .doc-item__path { margin: 4px 0 0 30px; }
 .doc-item__snippet {
@@ -157,7 +143,6 @@ a.doc-item__title:hover { text-decoration: underline; }
 }
 .doc-read__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 6px; }
 .doc-read__title { font-weight: 600; }
-.doc-read__link { color: var(--td-brand-color); }
 .doc-read__section { margin: 0 0 8px; color: var(--td-text-color-secondary); }
 .doc-outline ul { margin: 0; padding: 0; list-style: none; max-height: 220px; overflow: auto; }
 .doc-outline li { padding: 2px 0; color: var(--td-text-color-secondary); }

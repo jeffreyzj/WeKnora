@@ -546,7 +546,8 @@ func TestWeKnoraAssistantIsAHiddenBuiltinWithOperations(t *testing.T) {
 		require.NotEqual(t, tools.ToolFindOperations, def.Name)
 	}
 
-	require.True(t, types.GrantsProductDocs(agent))
+	// 二开：产品文档工具已禁用（GrantsProductDocs 恒为 false）
+	require.False(t, types.GrantsProductDocs(agent))
 	require.NotContains(t, agent.Config.AllowedTools, tools.ToolSearchWeKnoraDocs)
 	for _, def := range tools.AvailableToolDefinitions() {
 		require.NotEqual(t, tools.ToolSearchWeKnoraDocs, def.Name)

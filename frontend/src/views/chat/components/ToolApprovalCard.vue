@@ -345,7 +345,8 @@ const headerIcon = computed(() => {
 
 const targetLabel = computed(() => (
   t('agentStream.toolApproval.targetWithTool', {
-    service: props.serviceName,
+    // 二开：内置操作的服务名在后端是 'WeKnora'，展示时换成中性词
+    service: isOperation.value ? t('agentStream.toolApproval.productService') : props.serviceName,
     tool: props.mcpToolName,
   })
 ))

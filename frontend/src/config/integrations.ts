@@ -28,15 +28,12 @@ export type IntegrationPreviewIcon =
   | { type: 'emoji'; value: string }
 
 /** Sidebar hover preview + Integrations modal nav — add new entries here. */
+// 二开：发布集成仅保留 IM 集成入口，其余集成方式不在设置导航中展示。
+// 注意：INTEGRATION_TABS / IntegrationTab 保持上游原样，避免影响路由归一化及其测试；
+// 已有页面的深链（?section=integration-embed 等）仍可访问，如需彻底屏蔽另行处理。
 export const INTEGRATION_PREVIEW_ITEMS: Array<{
   key: IntegrationTab
   icon: IntegrationPreviewIcon
 }> = [
   { key: 'im', icon: { type: 'icon', name: 'chat-message' } },
-  { key: 'embed', icon: { type: 'icon', name: 'code' } },
-  { key: 'api', icon: { type: 'icon', name: 'secured' } },
-  { key: 'mcpserver', icon: { type: 'icon', name: 'tools' } },
-  { key: 'cli', icon: { type: 'icon', name: 'code' } },
-  { key: 'chrome', icon: { type: 'icon', name: 'extension' } },
-  { key: 'claw', icon: { type: 'emoji', value: '🦞' } },
 ]

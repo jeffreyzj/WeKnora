@@ -45,8 +45,11 @@ func GrantsOperationCatalog(agent *CustomAgent) bool {
 // GrantsProductDocs reports whether agent may read the WeKnora documentation
 // bundled with the server. The docs are public, so unlike operations this
 // needs no signed-in user; it is still limited to the built-in assistant.
+// 二开：禁用产品文档工具——内嵌语料为上游 WeKnora 官方文档，会向用户暴露品牌
+// 且与二开后的实际功能不符。恢复上游行为时改回下方注释掉的判断即可。
 func GrantsProductDocs(agent *CustomAgent) bool {
-	return agent != nil && agent.IsBuiltin && agent.ID == BuiltinWeKnoraAssistantID
+	return false
+	// return agent != nil && agent.IsBuiltin && agent.ID == BuiltinWeKnoraAssistantID
 }
 
 // UsesWorkspaceModelFallback reports whether a built-in agent runs without

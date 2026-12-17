@@ -156,13 +156,18 @@ export interface ParserEnginesResponse {
   connected?: boolean
 }
 
+/** 二开：统一隐藏 WeKnora Cloud 解析引擎，覆盖设置页、知识库解析设置与附件上传等所有入口 */
+function hideWeKnoraCloudEngine(res: ParserEnginesResponse): ParserEnginesResponse {
+  return { ...res, data: (res.data || []).filter((e) => e.Name !== 'weknoracloud') }
+}
+
 export function getParserEngines(): Promise<ParserEnginesResponse> {
-  return get('/api/v1/system/parser-engines')
+  return get<ParserEnginesResponse>('/api/v1/system/parser-engines').then(hideWeKnoraCloudEngine)
 }
 
 /** 使用当前填写的参数检测引擎可用性（不保存），用于填写新参数后即时测试 */
 export function checkParserEngines(config: ParserEngineConfig): Promise<ParserEnginesResponse> {
-  return post('/api/v1/system/parser-engines/check', config)
+  return post<ParserEnginesResponse>('/api/v1/system/parser-engines/check', config).then(hideWeKnoraCloudEngine)
 }
 
 export function getParserEngineConfig(): Promise<{ data: ParserEngineConfig }> {
@@ -174,7 +179,7 @@ export function updateParserEngineConfig(config: ParserEngineConfig): Promise<{ 
 }
 
 export function reconnectDocReader(addr: string): Promise<ParserEnginesResponse & { msg?: string }> {
-  return post('/api/v1/system/docreader/reconnect', { addr })
+  return post<ParserEnginesResponse & { msg?: string }>('/api/v1/system/docreader/reconnect', { addr }).then(hideWeKnoraCloudEngine)
 }
 
 // ---- 存储引擎配置（空间级，供文档/图片存储与 docreader 使用） ----

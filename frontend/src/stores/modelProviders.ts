@@ -71,7 +71,9 @@ export const useModelProvidersStore = defineStore('modelProviders', () => {
     return request
   }
 
-  const providersFor = (modelType?: string): ModelProviderOption[] => byType.value[normalizeType(modelType)] || []
+  // 二开：提供商下拉中隐藏 WeKnora Cloud（byId 保留，已有模型仍可正常回显名称）
+  const providersFor = (modelType?: string): ModelProviderOption[] =>
+    (byType.value[normalizeType(modelType)] || []).filter((p) => p.value !== 'weknoracloud')
 
   const isLoading = (modelType?: string): boolean => !!loadingByType.value[normalizeType(modelType)]
 

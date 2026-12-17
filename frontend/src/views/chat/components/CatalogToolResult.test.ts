@@ -140,8 +140,9 @@ test('product docs render pages, sections, and markdown instead of raw JSON', as
   assert.match(read, /<h1 class="doc-h doc-h-1"/)
   assert.match(read, /安装/)
   assert.match(read, /href="https:\/\/docs\.example\/env"/)
-  assert.match(read, /href="https:\/\/docs\.example\/wiki#setup"/)
-  assert.match(read, /Open in docs/)
+  // 二开：已移除指向 WeKnora 文档站的「在文档站打开」外链
+  assert.doesNotMatch(read, /href="https:\/\/docs\.example\/wiki#setup"/)
+  assert.doesNotMatch(read, /Open in docs/)
   assert.match(read, /The page continues/)
   assert.doesNotMatch(read, /fallback-output|"content"/)
 })

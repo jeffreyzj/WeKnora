@@ -86,7 +86,7 @@ func (r CreateAutomationRequest) patch() *types.AutomationPatch {
 // @Success      200  {object}  handler.DataResponse{data=[]types.Automation}  "自动化列表"
 // @Security     Bearer
 // @x-agent      {"id":"automation.list","risk":"read","max_items":100}
-// @x-agent-hint "Lists the user's automations: scheduled tasks the WeKnora assistant runs on their behalf, with next and last run."
+// @x-agent-hint "Lists the user's automations: scheduled tasks the assistant runs on their behalf, with next and last run."
 // @Router       /automations [get]
 func (h *AutomationHandler) ListAutomations(c *gin.Context) {
 	list, err := h.automations.List(c.Request.Context())
