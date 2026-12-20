@@ -81,6 +81,11 @@ MAIN_PATH=./cmd/server
 DOCKER_IMAGE=wechatopenai/weknora-app
 DOCKER_TAG=latest
 
+# 修改 WeKnora/Makefile，增加变量
+WIKICOM_DOCKER_IMAGE_APP=crpi-c8paxtcuestku1if.cn-guangzhou.personal.cr.aliyuncs.com/wikicom/app
+WIKICOM_DOCKER_IMAGE_FRONTEND=crpi-c8paxtcuestku1if.cn-guangzhou.personal.cr.aliyuncs.com/wikicom/frontend
+WIKICOM_DOCKER_IMAGE_TAG := $(shell date +"%y%m%d%H%M")  # 2612201404
+
 # Platform detection
 ifeq ($(shell uname -m),x86_64)
     PLATFORM=linux/amd64
@@ -147,6 +152,19 @@ docker-build-app:
 		--build-arg WITH_ANYDOC=$${WITH_ANYDOC:-1} \
 		-f docker/Dockerfile.app -t $(DOCKER_IMAGE):$(DOCKER_TAG) .
 
+container-build-app:
+	@echo "获取版本信息..."
+	@eval $$(./scripts/get_version.sh env); \
+    ./scripts/get_version.sh info; \
+    container build --platform linux/amd64 --cpus 6 --memory 6G \
+        --build-arg VERSION_ARG="$$VERSION" \
+        --build-arg COMMIT_ID_ARG="$$COMMIT_ID" \
+        --build-arg BUILD_TIME_ARG="$$BUILD_TIME" \
+        --build-arg WITH_ANYDOC=1 \
+        -f docker/Dockerfile.app \
+        -t $(WIKICOM_DOCKER_IMAGE_APP):$(WIKICOM_DOCKER_IMAGE_TAG) \
+        .
+
 # Build docreader Docker image
 docker-build-docreader:
 	@eval $$(./scripts/get_version.sh env); \
@@ -161,6 +179,14 @@ docker-build-frontend:
 	docker build --platform $(PLATFORM) \
 		--build-arg VITE_FRONTEND_COMMIT="$$COMMIT_ID" \
 		-f frontend/Dockerfile -t wechatopenai/weknora-ui:latest frontend/
+
+container-build-frontend:
+	@eval $$(./scripts/get_version.sh env); \
+    container build --platform linux/amd64 --cpus 6 --memory 6G \
+        --build-arg VITE_FRONTEND_COMMIT="$$COMMIT_ID" \
+        -f frontend/Dockerfile \
+        -t $(WIKICOM_DOCKER_IMAGE_FRONTEND):$(WIKICOM_DOCKER_IMAGE_TAG) \
+        frontend/
 
 # Build all Docker images
 docker-build-all: docker-build-app docker-build-docreader docker-build-frontend
